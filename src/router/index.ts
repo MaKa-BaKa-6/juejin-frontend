@@ -3,6 +3,7 @@ import type { RouteRecordRaw } from "vue-router";
 import FrontLayout from "../layout/FrontLayout.vue";
 import MainLayout from "../layout/MainLayout.vue";
 import ArticleList from "@/views/Front/ArticleList.vue";
+import Detail from "@/views/Article/Detail.vue";
 
 const routes: Array<RouteRecordRaw> = [
   // 前台公共区域
@@ -14,6 +15,11 @@ const routes: Array<RouteRecordRaw> = [
         path: "",
         name: "Explore",
         component: ArticleList,
+      },
+      {
+        path: "article/:id",
+        name: "ArticleDetail",
+        component: Detail,
       },
     ],
   },

@@ -22,19 +22,39 @@ export interface ArticleRanking {
   views_count: number;
 }
 
-// export interface CreatorArticleItem {
-//   id: number;
-//   title: string;
-//   time: string;
-//   views: number;
-//   reads: number;
-//   likes: number;
-//   status: number;
-// }
+export interface ArticleDetail {
+  id: number;
+  title: string;
+  content: string;
+  views_count: number;
+  likes_count: number;
+  comments_count: number;
+  publish_time: string;
+  tags: string[];
+  user: {
+    id: number;
+    username: string;
+    avatar: string;
+    fans_count: number;
+    juejin_power: number;
+    article_count: number;
+    total_views: number;
+  };
+}
 
-// export interface ArticleListResponse {
-//   list: CreatorArticleItem[];
-//   total: number;
-//   published: number;
-//   drafts: number;
-// }
+export interface Comment {
+  id: number;
+  content: string;
+  likes: number;
+  time: string;
+  user: {
+    id: number;
+    username: string;
+    avatar: string;
+  };
+  reply_to_user?: {
+    id: number;
+    username: string;
+  };
+  replies?: Comment[];
+}

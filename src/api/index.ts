@@ -13,3 +13,13 @@ export const getCategoriesApi = () => {
 export const getArticleRankingApi = () => {
   return request.get("/articles/ranking") as Promise<Types.ArticleRanking[]>;
 };
+
+export const getArticleDetailApi = (id: string) => {
+  return request.get(`/articles/${id}`) as Promise<Types.ArticleDetail>;
+};
+
+export const getArticleCommentsApi=(id:string)=>{
+  return request.get(`/articles/${id}/comments`) as Promise<Types.Comment[]>;
+}
+
+// export const postCommentApi=()=>{}

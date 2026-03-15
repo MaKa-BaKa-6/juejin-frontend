@@ -16,7 +16,7 @@
           </span>
         </div>
         <div class="d-sm-flex gap-2 d-none">
-          <span class="label" v-for="item in article.tags">{{ item }}</span>
+          <el-tag v-for="tag in article.tags" :key="tag" type="info">{{ tag }}</el-tag>
         </div>
       </div>
     </div>
@@ -31,12 +31,5 @@ defineProps<{ article: ArticleExplore }>();
 <style scoped>
 .article-item:hover {
   background-color: #fafafa;
-}
-.label {
-  background-color: #f2f3f5;
-  color: #86909c;
-  padding: 2px 8px;
-  border-radius: 2px;
-  font-size: 12px;
 }
 </style>

@@ -1,7 +1,7 @@
 <template>
-  <div class="row g-4">
+  <div class="row g-4 ">
     <aside class="col-lg-2 d-none d-lg-block">
-      <div class="bg-white rounded p-2">
+      <div class="bg-white rounded p-2 sticky-top" style="top: 20px;">
         <ul class="list-unstyled m-0">
           <li
             class="d-flex align-items-center gap-2 px-3 py-2 rounded cursor-pointer transition-all"
@@ -42,7 +42,7 @@
     </main>
 
     <aside class="col-lg-3 d-none d-lg-block">
-      <div class="bg-white rounded p-3 mb-4">
+      <div class="bg-white rounded p-3 mb-4 sticky-top" style="top: 20px;">
         <div class="mb-3 border-bottom pb-2">
           <span class="fw-medium text-dark d-flex align-items-center gap-1">
             <el-icon class="text-danger"><Trophy /></el-icon> 文章榜

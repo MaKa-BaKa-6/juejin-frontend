@@ -1,11 +1,18 @@
 body {
   background-color: #f2f3f5;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 .cursor-pointer {
   cursor: pointer;
 }
 .text-gray {
   color: #86909c;
+}
+
+.transition-all {
+  transition: all 0.2s ease-in-out;
 }
 
 /* 消除默认滚动条 */
