@@ -12,18 +12,42 @@
           <el-input placeholder="探索每一篇文章" v-model="searchKey"></el-input>
         </div>
         <el-button type="primary" size="small" @click="$router.push('/creator')">创作者中心</el-button>
-        <div class="text-primary cursor-pointer ms-2" style="font-size: 14px" @click="$router.push('/login')" v-if="!isLogged">登录/注册</div>
-        <el-avatar :src="image2" :size="30" class="cursor-pointer ms-2" v-else>user</el-avatar>
+        <div class="text-primary cursor-pointer ms-2" style="font-size: 14px" @click="uiStore.openLoginModal()" v-if="!isLogged">登录/注册</div>
+        <el-dropdown v-else>
+          <div class="d-flex align-items-center gap-2 cursor-pointer ms-2">
+            <el-avatar :src="authStore.user?.avatar || image2" :size="30">user</el-avatar>
+            <span class="text-secondary d-none d-md-inline" style="font-size: 13px">{{ authStore.user?.name }}</span>
+          </div>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item v-if="authStore.hasPermission('dashboard.view')" @click="$router.push('/creator')">创作者中心</el-dropdown-item>
+              <el-dropdown-item divided @click="handleLogout">退出登录</el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
       </div>
     </div>
   </header>
 </template>
 <script setup lang="ts">
+import { ElMessage } from "element-plus";
 import image2 from "@/assets/image2.jpg";
 import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
+import { useAuthStore } from "@/stores/auth";
+import { useUiStore } from "@/stores/ui";
 
 const searchKey = ref("");
-const isLogged = computed(() => !!localStorage.getItem("access_token"));
+const router = useRouter();
+const authStore = useAuthStore();
+const uiStore = useUiStore();
+const isLogged = computed(() => authStore.isAuthenticated);
+
+const handleLogout = () => {
+  authStore.logout();
+  ElMessage.success("已退出登录");
+  router.push("/");
+};
 </script>
 
 <style scoped></style>

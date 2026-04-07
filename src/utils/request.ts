@@ -2,7 +2,6 @@ import axios from "axios";
 import type {
   InternalAxiosRequestConfig,
   AxiosResponse,
-  AxiosError,
 } from "axios";
 
 export interface ApiResponse<T = any> {
@@ -18,6 +17,8 @@ const request = axios.create({
 
 request.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
+    const token = localStorage.getItem("access_token");
+    if (token) config.headers.Authorization = `Bearer ${token}`;
     return config;
   },
   (err) => Promise.reject(err),
