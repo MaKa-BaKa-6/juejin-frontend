@@ -7,7 +7,7 @@
       <el-avatar :src="defaultAvatar" :size="40" />
       <div class="flex-grow-1">
         <div v-if="!isLogged" class="not-logged-box d-flex justify-content-center align-items-center rounded bg-light py-4">
-          <button type="button" class="btn btn-primary" @click="$router.push('/login')">登录 / 注册</button>
+          <button type="button" class="btn btn-primary" @click="uiStore.openLoginModal()">登录 / 注册</button>
           <span class="ms-3 text-secondary">即可发布评论！</span>
         </div>
         <div v-else>
@@ -119,6 +119,8 @@ import { getArticleCommentsApi } from "@/api";
 import type { Comment } from "@/api/types";
 import defaultAvatar from "@/assets/user.png";
 import { ElMessage } from "element-plus";
+import { useAuthStore } from "@/stores/auth";
+import { useUiStore } from "@/stores/ui";
 
 interface UIComment extends Comment {
   visibleReplyCount: number;
@@ -128,7 +130,9 @@ const props = defineProps<{
   articleId: string;
   commentsCount: number;
 }>();
-const isLogged = computed(() => !!localStorage.getItem("access_token"));
+const authStore = useAuthStore();
+const uiStore = useUiStore();
+const isLogged = computed(() => authStore.isAuthenticated);
 const comments = ref<UIComment[]>([]);
 const commentText = ref("");
 const visibleCount = ref(5);
