@@ -5,16 +5,22 @@
       <div class="sticky-top d-flex flex-column gap-3" style="top: 80px">
         <el-badge :value="article.likes_count" class="action-badge" :hidden="!article.likes_count" type="info">
           <div class="action-item">
-            <el-icon><Pointer /></el-icon>
+            <el-icon>
+              <Pointer />
+            </el-icon>
           </div>
         </el-badge>
         <el-badge :value="article.comments_count" class="action-badge" :hidden="!article.comments_count" type="info">
           <div class="action-item">
-            <el-icon><ChatDotRound /></el-icon>
+            <el-icon>
+              <ChatDotRound />
+            </el-icon>
           </div>
         </el-badge>
         <div class="action-item">
-          <el-icon><Star /></el-icon>
+          <el-icon>
+            <Star />
+          </el-icon>
         </div>
       </div>
     </div>
@@ -28,9 +34,9 @@
             <div class="text-secondary d-flex gap-4" style="font-size: 13px">
               <span class="text-secondary-emphasis">{{ article.user.username }}</span>
               <span>{{ article.publish_time }}</span>
-              <span
-                ><el-icon><View /></el-icon> {{ article.views_count }}</span
-              >
+              <span><el-icon>
+                  <View />
+                </el-icon> {{ article.views_count }}</span>
             </div>
           </div>
         </div>
@@ -43,7 +49,8 @@
         </div>
       </div>
 
-      <CommentSection :articleId="articleId" :commentsCount="article.comments_count" @comment-added="article.comments_count++"></CommentSection>
+      <CommentSection :articleId="articleId" :commentsCount="article.comments_count"
+        @comment-added="article.comments_count++"></CommentSection>
     </div>
 
     <!-- 右侧边栏 -->
@@ -100,13 +107,14 @@ const articleId = route.params.id as string;
 const article = ref<ArticleDetail | null>(null);
 const previewId = "preview-only";
 const scrollElement = document.documentElement;
+console.log("🚀 ~ scrollElement:", scrollElement)
 
 const formatNum = (num: number) => (num >= 1000 ? Math.floor(num / 1000) + "k" : num);
 
 onMounted(async () => {
   try {
     article.value = await getArticleDetailApi(articleId);
-  } catch (err) {}
+  } catch (err) { }
 });
 </script>
 
@@ -116,6 +124,7 @@ onMounted(async () => {
   color: #1d2129;
   line-height: 1.4;
 }
+
 .action-item {
   width: 48px;
   height: 48px;
@@ -130,6 +139,7 @@ onMounted(async () => {
   cursor: pointer;
   transition: all 0.3s;
 }
+
 .action-item:hover {
   color: #1e80ff;
 }
@@ -139,6 +149,7 @@ onMounted(async () => {
   border: 1px solid #f2f3f5;
   box-shadow: none;
 }
+
 .comment-input :deep(.el-textarea__inner:focus) {
   background-color: #fff;
   border: 1px solid #1e80ff;
