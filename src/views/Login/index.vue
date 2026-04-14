@@ -9,7 +9,8 @@
         <el-tab-pane label="密码登录" name="password"></el-tab-pane>
         <el-tab-pane label="邮箱登录" name="email"></el-tab-pane>
       </el-tabs>
-      <el-form>
+      <!-- 表单部分 -->
+      <el-form @submit.prevent="onSubmit">
         <div v-if="!isLogin || loginType === 'password'">
           <el-form-item><el-input placeholder="手机号" size="large" :prefix-icon="User" v-model="form.phone"></el-input></el-form-item>
           <el-form-item
@@ -46,6 +47,12 @@
 import logo from "@/assets/vue.svg";
 import { ref } from "vue";
 import { User, Lock, Message, Key } from "@element-plus/icons-vue";
+import { ElMessage } from "element-plus";
+import { useUserStore } from "@/store/user";
+import { useRouter } from "vue-router";
+import { sendEmailCodeApi } from "@/api";
+
+const userStore = useUserStore();
 const loginType = ref<"password" | "email">("password");
 const isLogin = ref(true);
 const form = ref({
@@ -53,24 +60,50 @@ const form = ref({
   password: "123456",
 });
 const emailForm = ref({
-  email: "18986610382@163.com",
+  email: "1993055741@qq.com",
   code: "",
 });
 const countdown = ref(0);
 let timer: any = null;
 const rememberMe = ref(false);
+const router = useRouter();
 
-const sendCode = () => {
-  countdown.value = 60;
-  timer = setInterval(() => {
-    countdown.value--;
-    if (countdown.value <= 0) clearInterval(timer);
-  }, 1000);
+const sendCode = async () => {
+  if (!emailForm.value.email) return ElMessage.warning("请输入邮箱账号");
+  try {
+    await sendEmailCodeApi({ email: emailForm.value.email });
+    ElMessage.success("验证码发送成功，请查收邮箱");
+    countdown.value = 60;
+    timer = setInterval(() => {
+      countdown.value--;
+      if (countdown.value <= 0) clearInterval(timer);
+    }, 1000);
+  } catch (err: any) {
+    ElMessage.error(err.message || "验证码发送失败");
+  }
 };
 
 const toggleMode = () => {
   isLogin.value = !isLogin.value;
   if (!isLogin.value) loginType.value = "password";
+};
+
+const onSubmit = async () => {
+  try {
+    if (isLogin.value) {
+      if (loginType.value === "password") {
+        await userStore.login(form.value, false, rememberMe.value);
+      } else {
+        if (!emailForm.value.code) throw new Error("请输入验证码");
+        await userStore.login(emailForm.value, true, rememberMe.value);
+      }
+      ElMessage.success("登录成功");
+      // router.push("/");
+    } else {
+    }
+  } catch (err: any) {
+    ElMessage.error(err.message);
+  }
 };
 </script>
 

@@ -1,3 +1,23 @@
+//user
+export interface BaseUser {
+  id: number;
+  username: string;
+  avatar?: string;
+}
+
+export interface UserProfile extends BaseUser {
+  fans_count?: number;
+  follow_count?: number;
+  article_count?: number;
+  total_views?: number;
+  create_days?: number;
+}
+
+export interface LoginResponse {
+  access_token: string;
+  user: UserProfile;
+}
+
 // Front
 export interface ArticleExplore {
   id: number;
