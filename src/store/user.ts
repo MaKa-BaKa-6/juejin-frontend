@@ -1,4 +1,4 @@
-import { emailLoginApi, loginApi } from "@/api";
+import { emailLoginApi, loginApi, registerApi } from "@/api";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
@@ -22,10 +22,12 @@ export const useUserStore = defineStore(
         avatar.value = res.user.avatar || "";
         username.value = res.user.username;
       }
-      console.log(res);
+    };
+    const register = async (registerForm: any) => {
+      await registerApi(registerForm);
     };
 
-    return { id, token, avatar, username, isLogged, hasToken, login };
+    return { id, token, avatar, username, isLogged, hasToken, login, register };
   },
   {
     persist: {

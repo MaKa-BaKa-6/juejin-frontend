@@ -31,3 +31,5 @@ export const sendEmailCodeApi = (data: { email: string }) => request.post("/auth
 
 export const emailLoginApi = (data: { email: string; code: string; remember: boolean }) =>
   request.post("/auth/email-login", data) as Promise<Types.LoginResponse>;
+
+export const registerApi = (data: { phone: string; password: string }) => request.post("/auth/register", data);

@@ -100,6 +100,9 @@ const onSubmit = async () => {
       ElMessage.success("登录成功");
       // router.push("/");
     } else {
+      await userStore.register(form.value);
+      ElMessage.success("注册成功，请登录");
+      isLogin.value = true; 
     }
   } catch (err: any) {
     ElMessage.error(err.message);
